@@ -1,0 +1,96 @@
+[gd_scene format=3 uid="uid://b4hjyovrmghb5"]
+
+[ext_resource type="Script" uid="uid://dc4tb8e0ifwhe" path="res://window.gd" id="1_mvsta"]
+[ext_resource type="Texture2D" uid="uid://c58rr6ro4olio" path="res://icon.svg" id="2_hjewq"]
+[ext_resource type="Script" uid="uid://mevej0u0r757" path="res://dummy.gd" id="2_srjdr"]
+[ext_resource type="AudioStream" uid="uid://cwabxawcd4uv3" path="res://thump.wav" id="4_srjdr"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_hjewq"]
+radius = 45.0
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_hjewq"]
+radius = 30.0
+height = 80.0
+
+[sub_resource type="WorldBoundaryShape2D" id="WorldBoundaryShape2D_4vd1n"]
+normal = Vector2(1, 0)
+
+[sub_resource type="WorldBoundaryShape2D" id="WorldBoundaryShape2D_hjewq"]
+normal = Vector2(0, 1)
+
+[sub_resource type="WorldBoundaryShape2D" id="WorldBoundaryShape2D_nfq5s"]
+normal = Vector2(-1, 0)
+
+[sub_resource type="WorldBoundaryShape2D" id="WorldBoundaryShape2D_srjdr"]
+
+[node name="Window" type="Node2D" unique_id=1294324067 node_paths=PackedStringArray("anchor_body")]
+script = ExtResource("1_mvsta")
+anchor_body = NodePath("Dummy/Body")
+
+[node name="Dummy" type="Node2D" parent="." unique_id=703210150 node_paths=PackedStringArray("parts")]
+script = ExtResource("2_srjdr")
+parts = [NodePath("Head"), NodePath("Body")]
+
+[node name="Head" type="RigidBody2D" parent="Dummy" unique_id=161542515]
+contact_monitor = true
+max_contacts_reported = 10
+
+[node name="Polygon" type="Polygon2D" parent="Dummy/Head" unique_id=526990344]
+offset = Vector2(-64, -64)
+texture = ExtResource("2_hjewq")
+polygon = PackedVector2Array(24, 67.126, 23, 96.126, 24, 96.126, 46, 107.126, 79, 108.126, 99, 99.126, 105, 90.126, 105, 53.126, 112, 45.126, 102, 36.126, 93, 41.126, 84, 32.126, 84, 25.126, 73, 20.126, 68, 28.126, 59, 27.126, 52, 20.126, 43, 22.126, 41, 33.126, 35, 42.126, 24, 36.126, 17, 48.126, 22, 53.126)
+uv = PackedVector2Array(24, 67.126, 23, 96.126, 24, 96.126, 46, 107.126, 79, 108.126, 99, 99.126, 105, 90.126, 105, 53.126, 112, 45.126, 102, 36.126, 93, 41.126, 84, 32.126, 84, 25.126, 73, 20.126, 68, 28.126, 59, 27.126, 52, 20.126, 43, 22.126, 41, 33.126, 35, 42.126, 24, 36.126, 17, 48.126, 22, 53.126)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Dummy/Head" unique_id=1996105570]
+shape = SubResource("CircleShape2D_hjewq")
+
+[node name="Body" type="RigidBody2D" parent="Dummy" unique_id=171403461]
+position = Vector2(0, 94)
+contact_monitor = true
+max_contacts_reported = 10
+
+[node name="Polygon" type="Polygon2D" parent="Dummy/Body" unique_id=2009877306]
+offset = Vector2(-64, -128)
+texture = ExtResource("2_hjewq")
+polygon = PackedVector2Array(64.256195, 85.89665, 33.365753, 98.13625, 33.365753, 157.80911, 65.421875, 169.82535, 92.81525, 160.7233, 93.3981, 98.92641)
+uv = PackedVector2Array(102.72388, 93.88867, 23.457886, 94.471504, 38.02884, 105.54543, 66.005066, 108.45962, 87.57007, 105.54543, 96.89548, 100.88273)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Dummy/Body" unique_id=2091978151]
+shape = SubResource("CapsuleShape2D_hjewq")
+
+[node name="Camera2D" type="Camera2D" parent="Dummy/Body" unique_id=609169387]
+position = Vector2(0, -47)
+
+[node name="PinJoint2D" type="PinJoint2D" parent="Dummy" unique_id=2113032908]
+position = Vector2(0, 47)
+node_a = NodePath("../Head")
+node_b = NodePath("../Body")
+bias = 0.5
+disable_collision = false
+
+[node name="Thump" type="AudioStreamPlayer" parent="Dummy" unique_id=1675485150]
+stream = ExtResource("4_srjdr")
+
+[node name="LeftWall" type="StaticBody2D" parent="." unique_id=1697902286]
+position = Vector2(-960, 0)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="LeftWall" unique_id=323910675]
+shape = SubResource("WorldBoundaryShape2D_4vd1n")
+
+[node name="TopWall" type="StaticBody2D" parent="." unique_id=1290545334]
+position = Vector2(0, 520)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="TopWall" unique_id=2013038262]
+shape = SubResource("WorldBoundaryShape2D_hjewq")
+
+[node name="RightWall" type="StaticBody2D" parent="." unique_id=142034504]
+position = Vector2(960, 0)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="RightWall" unique_id=733777904]
+shape = SubResource("WorldBoundaryShape2D_nfq5s")
+
+[node name="BottomWall" type="StaticBody2D" parent="." unique_id=1796314735]
+position = Vector2(0, -520)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="BottomWall" unique_id=1645094405]
+shape = SubResource("WorldBoundaryShape2D_srjdr")
